@@ -1,8 +1,5 @@
-# AI usage log
+﻿# AI Usage Log — Group 2 (ITS66704-G02-U4VV)
 
-Record EVERY use of an AI assistant for this assignment (chatbots, coding assistants, IDE
-completion). Undeclared use is academic misconduct; declared use is assessed in the viva.
-
-| Date | Member | Tool | What I asked (short) | What I used from the answer | Files affected |
-|------|--------|------|----------------------|------------------------------|----------------|
-|      |        |      |                      |                              |                |
+| Date | Member | AI Tool | Task / Prompt Summary | Files / Sections Affected | What Was Verified or Modified by Hand |
+| 2026-11-28 | Bryan | Gemini | Check for valid  Group 2 house-rule boundary cases, ambiguities, persistence design, threat model, and UI rationale. |   cross-checked every JSON field against `equipment.json`, `members.json`, and `loans.json`. |
+| 2026-11-29 | Bryan | Gemini | Drafted domain record boilerplate and custom checked exceptions for the Makerspace scenario. | `Equipment.java`, `Member.java`, `Loan.java`, `MakerspaceRules.java`, `SafetyQuizRequiredException.java`, `LoanLimitExceededException.java`, `EquipmentUnavailableException.java`, `UnauthorizedLoanAccessException.java` | Checked `JsonStore.java` and changed `Loan` timestamps to ISO-8601 `String` fields (no Gson `LocalDateTime` adapter), verified `"B"`, `"C"`, `"F"` keys in `HouseRules.java`, aligned `lateFeeCapSen` with A4, and verified compilation via Maven `test-compile`. |
