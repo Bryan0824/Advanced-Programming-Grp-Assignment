@@ -14,6 +14,7 @@ import my.edu.taylors.ap.guardrail.ScopeInputGuardrail;
 import my.edu.taylors.ap.scenario.common.RuleViolationException;
 import my.edu.taylors.ap.scenario.common.ScenarioModule;
 import my.edu.taylors.ap.scenario.common.StructuredResult;
+import my.edu.taylors.ap.scenario.mine.FeeTools;
 import my.edu.taylors.ap.trace.TraceLogger;
 
 import java.nio.file.Path;
@@ -34,6 +35,7 @@ public class MakerspaceModule implements ScenarioModule {
 
     private final MakerspaceService service;
     private final MakerspaceTools tools;
+    private final FeeTools feeTools;
     private final JsonStore<Loan> loans;
     private final LoanExtractor extractor;
     private final List<Member> members;
@@ -47,13 +49,14 @@ public class MakerspaceModule implements ScenarioModule {
         this.service = new MakerspaceService(equipment, members, MakerspaceRules.from(profile), clock);
         this.loans = JsonStore.seeded(dataDir.resolve("loans.json"), runtimeDir.resolve("loans.json"), Loan.class);
         this.tools = new MakerspaceTools(service, loans, clock);
+        this.feeTools = new FeeTools(service, loans, clock);
         this.extractor = AiServices.builder(LoanExtractor.class).chatModel(model).build();
         this.trace = trace;
         this.dataDir = dataDir;
     }
 
     @Override public Scenario scenario() { return Scenario.MAKERSPACE; }
-    @Override public List<Object> tools() { return List.of(tools); }
+    @Override public List<Object> tools() { return List.of(tools, feeTools); }
     @Override public List<InputGuardrail> inputGuardrails() { return List.of(new ScopeInputGuardrail(trace)); }
     @Override public List<OutputGuardrail> outputGuardrails() { return List.of(new MemberPrivacyGuardrail(members, trace)); }
     @Override public String structuredActionLabel() { return "Check loan request"; }
