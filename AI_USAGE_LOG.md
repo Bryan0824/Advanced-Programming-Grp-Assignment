@@ -6,3 +6,4 @@
 | 2026-11-29 | Clarence Tiah Yu Jian | Gemini | Implemented MemberTools for active member profile and eligibility checks. | MemberTools.java | Verified @ToolMemoryId scopes output strictly to the logged-in member (M5) and displays M1-M3 status. |
 | 2026-11-29 | Ershen | Gemini | Generated the MakerspaceService implementation for M1-M5 rules and EquipmentTools for equipment search and availability. | `MakerspaceService.java`, `EquipmentTools.java` | Reviewed the generated implementation against the existing Makerspace project structure and related classes. |
 
+| 2026-11-29 | Horng Yi | Gemini | Implemented ReturnTools for equipment return and late-fee processing. | ReturnTools.java | Verified @ToolMemoryId scopes returns to the active member (M5)  |
