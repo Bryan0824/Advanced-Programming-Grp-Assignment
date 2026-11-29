@@ -8,3 +8,4 @@
 | 2026-11-29 | Horng Yi | Gemini | Implemented ReturnTools for equipment return and late-fee processing. | ReturnTools.java | Verified @ToolMemoryId scopes returns to the active member (M5)  |
 | 2026-11-29 | SweeHwa | ChatGPT | Generated the FeeTools implementation for estimating late fees on active Makerspace equipment loans, including M4 fee calculation and loan ownership verification. | `FeeTools.java` | Reviewed the generated code against the project's loan structure and existing fee calculation logic. |
 | 2026-11-29 | YanRong | Gemini | Implemented LoanStatusTools to list active loans. | LoanStatusTools.java | Verified M5 privacy via @ToolMemoryId. |
+| 2026-11-29 | Bryan | Gemini | Wired BorrowTools, MyScenarioModule, ScenarioModules, MyServiceTest (M1-M5), and verified live traces. | BorrowTools.java, MyScenarioModule.java, ScenarioModules.java, MyServiceTest.java, runtime/traces/ | live multi-member JavaFX session + restart persistence, and TraceVerifier. |
