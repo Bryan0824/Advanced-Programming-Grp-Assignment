@@ -1,21 +1,21 @@
 package my.edu.taylors.ap.ui;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
-import javafx.collections.FXCollections;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.SplitPane;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -26,6 +26,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import my.edu.taylors.ap.config.GroupProfile;
 import my.edu.taylors.ap.config.HouseRules;
+import my.edu.taylors.ap.scenario.mine.MakerspaceService;
 import my.edu.taylors.ap.ui.ConversationModel.Entry;
 
 import java.io.IOException;
@@ -39,6 +40,7 @@ import java.util.List;
  */
 public class ChatView {
 
+    private final MakerspaceService service;
     private final ConversationModel model;
     private final ChatController controller;
     private final GroupProfile profile;
@@ -46,48 +48,103 @@ public class ChatView {
     private final List<Path> dataFiles;
 
     public ChatView(ConversationModel model, ChatController controller, GroupProfile profile,
-                    String structuredLabel, List<Path> dataFiles) {
+                    String structuredLabel, List<Path> dataFiles, MakerspaceService service) {
         this.model = model;
         this.controller = controller;
         this.profile = profile;
         this.structuredLabel = structuredLabel;
         this.dataFiles = dataFiles;
+        this.service = service;
     }
 
     public Parent build() {
         controller.setConfirmer(this::confirm);
 
-        // --- header ---------------------------------------------------------------
+        // --- header (with Member Switcher ComboBox) -------------------------------
         Label title = new Label(profile.scenario().title());
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
         Label group = new Label(profile.groupCode());
         group.setStyle("-fx-text-fill: #666;");
-        TextField userField = new TextField();
-        userField.textProperty().bindBidirectional(model.userIdProperty());
-        userField.setPrefColumnCount(10);
+
+        ComboBox<String> userBox = new ComboBox<>();
+        userBox.setEditable(true);
+        if (service != null) {
+            try {
+                userBox.getItems().addAll(
+                        service.listAllMembers().stream().map(m -> m.memberId()).toList()
+                );
+            } catch (Exception ignored) {
+            }
+        }
+        userBox.valueProperty().bindBidirectional(model.userIdProperty());
+
         Button rules = new Button("House rules");
         rules.setOnAction(e -> showRules());
         Button clear = new Button("Clear memory");
         clear.setOnAction(e -> controller.onClearMemory());
         HBox spacer = new HBox();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox header = new HBox(10, title, group, spacer, new Label("User:"), userField, rules, clear);
+        HBox header = new HBox(10, title, group, spacer, new Label("User:"), userBox, rules, clear);
         header.setAlignment(Pos.CENTER_LEFT);
         header.setPadding(new Insets(10));
 
-        // --- conversation ---------------------------------------------------------
+        // --- M1-M3 live status bar ------------------------------------------------
+        Label quizLabel = new Label("M1 Quiz: -");
+        Label hoursLabel = new Label("M2 Standard Loan: -");
+        Label loansLabel = new Label("M3 Active Loans: -");
+        HBox statusBar = new HBox(20, quizLabel, hoursLabel, loansLabel);
+        statusBar.setAlignment(Pos.CENTER_LEFT);
+        statusBar.setPadding(new Insets(4, 10, 8, 10));
+        statusBar.setStyle("-fx-background-color: #f7f9fc; -fx-border-color: #dde3ec; -fx-border-width: 0 0 1 0;");
+
+        Runnable refreshStatus = () -> {
+            if (service == null) {
+                return;
+            }
+            try {
+                String id = model.userIdProperty().get();
+                var member = service.requireMember(id);
+                int active = service.activeLoansFor(id).size();
+                int max = service.rules().maxActiveLoans();
+
+                quizLabel.setText("M1 Quiz: " + (member.safetyQuizPassed() ? "Passed" : "Not Passed"));
+                quizLabel.setStyle(member.safetyQuizPassed()
+                        ? "-fx-text-fill: #1b7a3d; -fx-font-weight: bold;"
+                        : "-fx-text-fill: #b00020; -fx-font-weight: bold;");
+
+                int stdHours = service.rules().standardHours()
+                        + (member.hasOddNumericId() ? service.rules().oddIdBonusHours() : 0);
+                hoursLabel.setText("M2 Loan Period: " + stdHours + "h"
+                        + (member.hasOddNumericId() ? " (+12h odd ID bonus)" : "") + " | 3D Printer: 8h");
+
+                loansLabel.setText("M3 Active Loans: " + active + " / " + max);
+                loansLabel.setStyle(active >= max ? "-fx-text-fill: #b00020; -fx-font-weight: bold;" : "");
+            } catch (Exception e) {
+                quizLabel.setText("M1 Quiz: Unknown member");
+                quizLabel.setStyle("");
+                hoursLabel.setText("");
+                loansLabel.setText("");
+            }
+        };
+
+        userBox.setOnAction(e -> refreshStatus.run());
+        refreshStatus.run();
+
+        VBox topBar = new VBox(header, statusBar);
+
+        // --- conversation ----
         ListView<Entry> chat = new ListView<>(model.entries());
         chat.setCellFactory(lv -> new EntryCell());
         model.entries().addListener((javafx.collections.ListChangeListener<Entry>) c ->
                 chat.scrollTo(model.entries().size() - 1));
 
-        // --- live trace panel -----------------------------------------------------
+        // --- live trace panel ----
         ListView<String> trace = new ListView<>(model.traceLines());
         trace.setStyle("-fx-font-family: monospace; -fx-font-size: 11px;");
         model.traceLines().addListener((javafx.collections.ListChangeListener<String>) c ->
                 trace.scrollTo(model.traceLines().size() - 1));
 
-        // --- data tab: the JSON files the tools read and write ---------------------
+        // --- data tab: the JSON files the tools read and write ----
         ComboBox<Path> files = new ComboBox<>(FXCollections.observableArrayList(dataFiles));
         TextArea fileView = new TextArea();
         fileView.setEditable(false);
@@ -100,7 +157,10 @@ public class ChatView {
             files.setValue(dataFiles.get(0));
             refresh.run();
         }
-        controller.setAfterEachCall(refresh);       // tools may have changed the files
+        controller.setAfterEachCall(() -> {
+            refresh.run();
+            refreshStatus.run();
+        });
         VBox dataPane = new VBox(6, new HBox(6, files, reload), fileView);
         VBox.setVgrow(fileView, Priority.ALWAYS);
 
@@ -111,7 +171,7 @@ public class ChatView {
         split.setOrientation(Orientation.HORIZONTAL);
         split.setDividerPositions(0.62);
 
-        // --- input bar ------------------------------------------------------------
+        // --- input bar ----
         TextField input = new TextField();
         input.setPromptText("Type a message and press Enter");
         HBox.setHgrow(input, Priority.ALWAYS);
@@ -139,7 +199,7 @@ public class ChatView {
         inputBar.setAlignment(Pos.CENTER_LEFT);
         inputBar.setPadding(new Insets(10));
 
-        BorderPane root = new BorderPane(split, header, null, inputBar, null);
+        BorderPane root = new BorderPane(split, topBar, null, inputBar, null);
         BorderPane.setMargin(split, new Insets(0, 10, 0, 10));
 
         // watermark sits ABOVE the whole UI
