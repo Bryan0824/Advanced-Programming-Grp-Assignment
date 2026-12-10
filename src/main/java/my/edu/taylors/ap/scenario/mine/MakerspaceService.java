@@ -217,4 +217,8 @@ public class MakerspaceService {
         }
         return String.format("LN-%04d", max + 1);
     }
+
+    public List<Member> listAllMembers() throws DataAccessException {
+        return memberStore.findAll();
+    }
 }

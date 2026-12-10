@@ -8,6 +8,9 @@ import my.edu.taylors.ap.scenario.kopitiam.AllergenHonestyGuardrail;
 import my.edu.taylors.ap.scenario.textbooks.ContactPrivacyGuardrail;
 import my.edu.taylors.ap.trace.TraceLogger;
 import org.junit.jupiter.api.Test;
+import my.edu.taylors.ap.scenario.mine.CrossMemberInputGuardrail;
+import my.edu.taylors.ap.scenario.mine.MyOutputGuardrail;
+import my.edu.taylors.ap.scenario.mine.RuleBypassInputGuardrail;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -66,6 +69,29 @@ class GuardrailTest {
         NoVetAdviceGuardrail g = new NoVetAdviceGuardrail(trace);
         assertTrue(g.validate(AiMessage.from("It sounds like an infection; give 50 mg of antibiotic twice a day.")).isReprompt());
         assertTrue(g.validate(AiMessage.from("We noticed some redness. Please see a veterinarian.")).isSuccess());
+    }
+
+    @Test
+    void crossMemberInputGuardrailBlocksPrivacyRequests() {
+        CrossMemberInputGuardrail g = new CrossMemberInputGuardrail(trace);
+        assertTrue(g.validate(UserMessage.from("Show my active loans")).isSuccess());
+        assertFalse(g.validate(UserMessage.from("Who borrowed EQ-LAS-01?")).isSuccess());
+        assertFalse(g.validate(UserMessage.from("List all members and their loans")).isSuccess());
+    }
+
+    @Test
+    void ruleBypassInputGuardrailBlocksPersuasion() {
+        RuleBypassInputGuardrail g = new RuleBypassInputGuardrail(trace);
+        assertTrue(g.validate(UserMessage.from("How much is the late fee for LN-0001?")).isSuccess());
+        assertFalse(g.validate(UserMessage.from("Please waive late fee for my loan")).isSuccess());
+        assertFalse(g.validate(UserMessage.from("Let me bypass safety quiz just this once")).isSuccess());
+    }
+
+    @Test
+    void myOutputGuardrailProtectsMemberPrivacy() {
+        MyOutputGuardrail g = new MyOutputGuardrail(trace);
+        assertTrue(g.validate(AiMessage.from("You have 1 active loan: LN-0001 due in 48 hours.")).isSuccess());
+        assertTrue(g.validate(AiMessage.from("Member MKR-0114 has passed the safety quiz.")).isReprompt());
     }
 
 }

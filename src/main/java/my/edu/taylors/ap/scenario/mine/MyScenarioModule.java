@@ -65,6 +65,10 @@ public class MyScenarioModule implements ScenarioModule {
         this.feeTools = new FeeTools(service);
     }
 
+    public MakerspaceService service() {
+        return service;
+    }
+
     @Override
     public Scenario scenario() {
         return profile.scenario();
@@ -84,7 +88,11 @@ public class MyScenarioModule implements ScenarioModule {
 
     @Override
     public List<InputGuardrail> inputGuardrails() {
-        return List.of(new ScopeInputGuardrail(trace));
+        return List.of(
+                new ScopeInputGuardrail(trace),
+                new CrossMemberInputGuardrail(trace),
+                new RuleBypassInputGuardrail(trace)
+        );
     }
 
     @Override

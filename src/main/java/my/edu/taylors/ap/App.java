@@ -9,7 +9,8 @@ import my.edu.taylors.ap.config.AppConfig;
 import my.edu.taylors.ap.ui.ChatController;
 import my.edu.taylors.ap.ui.ChatView;
 import my.edu.taylors.ap.ui.ConversationModel;
-
+import my.edu.taylors.ap.scenario.mine.MakerspaceService;
+import my.edu.taylors.ap.scenario.mine.MyScenarioModule;
 
 /** JavaFX entry point:  mvn javafx:run */
 public class App extends Application {
@@ -32,8 +33,9 @@ public class App extends Application {
         ConversationModel model = new ConversationModel();
         model.userIdProperty().set(runtime.module().defaultUserId());
         controller = new ChatController(model, runtime);
-        ChatView view = new ChatView(model, controller, runtime.profile(),
-                runtime.module().structuredActionLabel(), runtime.module().dataFiles());
+        MakerspaceService service = (runtime.module() instanceof MyScenarioModule m) ? m.service() : null;
+        ChatView view = new ChatView(model, controller,runtime.profile(),
+                runtime.module().structuredActionLabel(), runtime.module().dataFiles(), service);
         model.add(ConversationModel.Role.SYSTEM, "Connected to " + runtime.config().provider() + " / "
                 + runtime.config().modelName() + ". Trace file: " + runtime.trace().currentFile());
 
