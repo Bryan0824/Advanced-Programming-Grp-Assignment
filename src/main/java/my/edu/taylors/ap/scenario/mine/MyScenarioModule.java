@@ -3,6 +3,7 @@ package my.edu.taylors.ap.scenario.mine;
 import dev.langchain4j.guardrail.InputGuardrail;
 import dev.langchain4j.guardrail.OutputGuardrail;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.service.AiServices;
 import my.edu.taylors.ap.config.GroupProfile;
 import my.edu.taylors.ap.config.Scenario;
 import my.edu.taylors.ap.data.DataAccessException;
@@ -121,6 +122,52 @@ public class MyScenarioModule implements ScenarioModule {
 
     @Override
     public StructuredResult runStructured(String userId, String userText) throws RuleViolationException {
-        throw new RuleViolationException("TODO", "Structured output is not implemented yet (Part B, task B3).");
+        LoanRequestExtractor extractor = AiServices.create(LoanRequestExtractor.class, model);
+        LoanRequest req = extractor.extract(userText);
+        if (req == null || req.action() == null || req.action().isBlank()) {
+            throw new RuleViolationException("INVALID_REQUEST",
+                    "Could not extract a valid BORROW or RETURN request.");
+        }
+
+        String action = req.action().trim().toUpperCase();
+        String equipmentId = req.equipmentId() == null ? "" : req.equipmentId().trim();
+        String loanId = req.loanId() == null ? "" : req.loanId().trim();
+
+        if (!action.equals("BORROW") && !action.equals("RETURN")) {
+            throw new RuleViolationException("INVALID_REQUEST",
+                    "Action must be BORROW or RETURN.");
+        }
+        if (action.equals("BORROW") && equipmentId.isEmpty()) {
+            throw new RuleViolationException("INVALID_REQUEST",
+                    "Please include an equipment ID (e.g. EQ-LAS-01) to borrow.");
+        }
+        if (action.equals("RETURN") && loanId.isEmpty()) {
+            throw new RuleViolationException("INVALID_REQUEST",
+                    "Please include a loan ID (e.g. LN-0001) to return.");
+        }
+
+        try {
+            service.requireMember(userId);
+            if (action.equals("BORROW")) {
+                service.requireEquipment(equipmentId);
+            }
+        } catch (DataAccessException e) {
+            throw new RuleViolationException("DATA_ERROR", "Could not read Makerspace data: " + e.getMessage());
+        }
+
+        String summary = "Member: " + userId
+                + "\nAction: " + action
+                + "\nEquipment ID: " + (equipmentId.isEmpty() ? "-" : equipmentId)
+                + "\nLoan ID: " + (loanId.isEmpty() ? "-" : loanId)
+                + "\nNote: " + (req.note() == null || req.note().isBlank() ? "-" : req.note());
+
+        final String finalEquipmentId = equipmentId;
+        final String finalLoanId = loanId;
+        if (action.equals("RETURN")) {
+            return new StructuredResult(summary,
+                    () -> service.returnEquipment(userId, finalLoanId).toString());
+        }
+        return new StructuredResult(summary,
+                () -> service.borrowEquipment(userId, finalEquipmentId).toString());
     }
 }
