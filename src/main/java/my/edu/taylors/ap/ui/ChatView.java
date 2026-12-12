@@ -127,7 +127,12 @@ public class ChatView {
             }
         };
 
-        userBox.setOnAction(e -> refreshStatus.run());
+        // NEW: live Makerspace tab (created here so the lambdas below can use it)
+        MakerspaceTab makerspaceTab = (service != null) ? new MakerspaceTab(service, model) : null;
+        userBox.setOnAction(e -> {
+            refreshStatus.run();
+            if (makerspaceTab != null) makerspaceTab.refresh();
+        });
         refreshStatus.run();
 
         VBox topBar = new VBox(header, statusBar);
@@ -160,11 +165,15 @@ public class ChatView {
         controller.setAfterEachCall(() -> {
             refresh.run();
             refreshStatus.run();
+            if (makerspaceTab != null) makerspaceTab.refresh();   // NEW
         });
         VBox dataPane = new VBox(6, new HBox(6, files, reload), fileView);
         VBox.setVgrow(fileView, Priority.ALWAYS);
 
         TabPane side = new TabPane(new Tab("Agent trace", trace), new Tab("Data", dataPane));
+        if (makerspaceTab != null) {                               // NEW
+            side.getTabs().add(0, new Tab("Makerspace", makerspaceTab.build()));
+        }
         side.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         SplitPane split = new SplitPane(chat, side);
