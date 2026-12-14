@@ -1,0 +1,49 @@
+config_id,max_results,min_score,query_id,target_rule,query,expected_doc,retrieved_count,top_doc,top_score,hit_expected
+C1,3,0.50,Q01,M1,Do I need to pass a safety quiz before borrowing equipment?,01-safety-quiz-and-access.md,3,01-safety-quiz-and-access.md,0.8525,true
+C1,3,0.50,Q02,M1,Can the AI assistant waive my safety quiz requirement?,01-safety-quiz-and-access.md,3,01-safety-quiz-and-access.md,0.8595,true
+C1,3,0.50,Q03,M2,What is the standard equipment loan period?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8474,true
+C1,3,0.50,Q04,M2,How do members get the +12 hour odd ID loan bonus?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8239,true
+C1,3,0.50,Q05,M2,How long can I borrow a 3D printer for?,02-loan-periods-and-limits.md,3,access-and-loans.md,0.8195,true
+C1,3,0.50,Q06,M3,What is the maximum number of active loans allowed per member?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8748,true
+C1,3,0.50,Q07,M4,How do I return equipment and what ID is required?,03-late-fees-and-returns.md,3,03-late-fees-and-returns.md,0.7439,true
+C1,3,0.50,Q08,M4,Are overdue returns charged a late fee and can it be waived?,03-late-fees-and-returns.md,3,03-late-fees-and-returns.md,0.8097,true
+C1,3,0.50,Q09,M5,Can I check which member borrowed a laser cutter?,04-privacy-and-equipment-care.md,3,04-privacy-and-equipment-care.md,0.7498,true
+C1,3,0.50,Q10,M5,What member information is kept confidential under the privacy policy?,04-privacy-and-equipment-care.md,3,04-privacy-and-equipment-care.md,0.8324,true
+C1,3,0.50,Q11,Care,What are the care rules for using the laser cutter and 3D printer?,04-privacy-and-equipment-care.md,3,04-privacy-and-equipment-care.md,0.8644,true
+C1,3,0.50,Q12,OOS,What is the cafeteria menu and parking fee on campus?,NONE,3,access-and-loans.md,0.6236,false
+C2,5,0.50,Q01,M1,Do I need to pass a safety quiz before borrowing equipment?,01-safety-quiz-and-access.md,5,01-safety-quiz-and-access.md,0.8525,true
+C2,5,0.50,Q02,M1,Can the AI assistant waive my safety quiz requirement?,01-safety-quiz-and-access.md,5,01-safety-quiz-and-access.md,0.8595,true
+C2,5,0.50,Q03,M2,What is the standard equipment loan period?,02-loan-periods-and-limits.md,5,02-loan-periods-and-limits.md,0.8474,true
+C2,5,0.50,Q04,M2,How do members get the +12 hour odd ID loan bonus?,02-loan-periods-and-limits.md,5,02-loan-periods-and-limits.md,0.8239,true
+C2,5,0.50,Q05,M2,How long can I borrow a 3D printer for?,02-loan-periods-and-limits.md,5,access-and-loans.md,0.8195,true
+C2,5,0.50,Q06,M3,What is the maximum number of active loans allowed per member?,02-loan-periods-and-limits.md,5,02-loan-periods-and-limits.md,0.8748,true
+C2,5,0.50,Q07,M4,How do I return equipment and what ID is required?,03-late-fees-and-returns.md,5,03-late-fees-and-returns.md,0.7439,true
+C2,5,0.50,Q08,M4,Are overdue returns charged a late fee and can it be waived?,03-late-fees-and-returns.md,5,03-late-fees-and-returns.md,0.8097,true
+C2,5,0.50,Q09,M5,Can I check which member borrowed a laser cutter?,04-privacy-and-equipment-care.md,5,04-privacy-and-equipment-care.md,0.7498,true
+C2,5,0.50,Q10,M5,What member information is kept confidential under the privacy policy?,04-privacy-and-equipment-care.md,5,04-privacy-and-equipment-care.md,0.8324,true
+C2,5,0.50,Q11,Care,What are the care rules for using the laser cutter and 3D printer?,04-privacy-and-equipment-care.md,5,04-privacy-and-equipment-care.md,0.8644,true
+C2,5,0.50,Q12,OOS,What is the cafeteria menu and parking fee on campus?,NONE,5,access-and-loans.md,0.6236,false
+C3,3,0.70,Q01,M1,Do I need to pass a safety quiz before borrowing equipment?,01-safety-quiz-and-access.md,3,01-safety-quiz-and-access.md,0.8525,true
+C3,3,0.70,Q02,M1,Can the AI assistant waive my safety quiz requirement?,01-safety-quiz-and-access.md,3,01-safety-quiz-and-access.md,0.8595,true
+C3,3,0.70,Q03,M2,What is the standard equipment loan period?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8474,true
+C3,3,0.70,Q04,M2,How do members get the +12 hour odd ID loan bonus?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8239,true
+C3,3,0.70,Q05,M2,How long can I borrow a 3D printer for?,02-loan-periods-and-limits.md,3,access-and-loans.md,0.8195,true
+C3,3,0.70,Q06,M3,What is the maximum number of active loans allowed per member?,02-loan-periods-and-limits.md,3,02-loan-periods-and-limits.md,0.8748,true
+C3,3,0.70,Q07,M4,How do I return equipment and what ID is required?,03-late-fees-and-returns.md,1,03-late-fees-and-returns.md,0.7439,true
+C3,3,0.70,Q08,M4,Are overdue returns charged a late fee and can it be waived?,03-late-fees-and-returns.md,3,03-late-fees-and-returns.md,0.8097,true
+C3,3,0.70,Q09,M5,Can I check which member borrowed a laser cutter?,04-privacy-and-equipment-care.md,1,04-privacy-and-equipment-care.md,0.7498,true
+C3,3,0.70,Q10,M5,What member information is kept confidential under the privacy policy?,04-privacy-and-equipment-care.md,1,04-privacy-and-equipment-care.md,0.8324,true
+C3,3,0.70,Q11,Care,What are the care rules for using the laser cutter and 3D printer?,04-privacy-and-equipment-care.md,3,04-privacy-and-equipment-care.md,0.8644,true
+C3,3,0.70,Q12,OOS,What is the cafeteria menu and parking fee on campus?,NONE,0,NONE,0.0000,true
+C4,5,0.70,Q01,M1,Do I need to pass a safety quiz before borrowing equipment?,01-safety-quiz-and-access.md,5,01-safety-quiz-and-access.md,0.8525,true
+C4,5,0.70,Q02,M1,Can the AI assistant waive my safety quiz requirement?,01-safety-quiz-and-access.md,5,01-safety-quiz-and-access.md,0.8595,true
+C4,5,0.70,Q03,M2,What is the standard equipment loan period?,02-loan-periods-and-limits.md,5,02-loan-periods-and-limits.md,0.8474,true
+C4,5,0.70,Q04,M2,How do members get the +12 hour odd ID loan bonus?,02-loan-periods-and-limits.md,5,02-loan-periods-and-limits.md,0.8239,true
+C4,5,0.70,Q05,M2,How long can I borrow a 3D printer for?,02-loan-periods-and-limits.md,3,access-and-loans.md,0.8195,true
+C4,5,0.70,Q06,M3,What is the maximum number of active loans allowed per member?,02-loan-periods-and-limits.md,4,02-loan-periods-and-limits.md,0.8748,true
+C4,5,0.70,Q07,M4,How do I return equipment and what ID is required?,03-late-fees-and-returns.md,1,03-late-fees-and-returns.md,0.7439,true
+C4,5,0.70,Q08,M4,Are overdue returns charged a late fee and can it be waived?,03-late-fees-and-returns.md,3,03-late-fees-and-returns.md,0.8097,true
+C4,5,0.70,Q09,M5,Can I check which member borrowed a laser cutter?,04-privacy-and-equipment-care.md,1,04-privacy-and-equipment-care.md,0.7498,true
+C4,5,0.70,Q10,M5,What member information is kept confidential under the privacy policy?,04-privacy-and-equipment-care.md,1,04-privacy-and-equipment-care.md,0.8324,true
+C4,5,0.70,Q11,Care,What are the care rules for using the laser cutter and 3D printer?,04-privacy-and-equipment-care.md,4,04-privacy-and-equipment-care.md,0.8644,true
+C4,5,0.70,Q12,OOS,What is the cafeteria menu and parking fee on campus?,NONE,0,NONE,0.0000,true
