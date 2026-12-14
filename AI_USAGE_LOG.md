@@ -14,3 +14,4 @@
 | 2026-12-12 | Clarence Tiah | Gemini | Assisted with LoanRequest, LoanRequestExtractor, MyScenarioModule.runStructured, and KnowledgeBaseTest; verified with Maven verify | LoanRequest.java, LoanRequestExtractor.java, MyScenarioModule.java, KnowledgeBaseTest.java |
 | 2026-12-12 | Clarence Tiah | Gemini | Assisted with LoanRequest, LoanRequestExtractor, MyScenarioModule.runStructured (adapted to return StructuredResult with commit callback), and KnowledgeBaseTest; verified with Maven verify and live app test | LoanRequest.java, LoanRequestExtractor.java, MyScenarioModule.java, KnowledgeBaseTest.java |
 | 2026-12-13 | Chia Ershen | Gemini | Assisted with MakerspaceTab JavaFX TableView setup and ChatView integration; tested live refreshes via javafx:run | MakerspaceTab.java, ChatView.java |
+| 2026-12-14 | Tang Yan Rong | Gemini | TraceVerifier validation, Failure Catalogue consolidation, and Part B report compilation | `AI_USAGE_LOG.md`, Part B Report |
