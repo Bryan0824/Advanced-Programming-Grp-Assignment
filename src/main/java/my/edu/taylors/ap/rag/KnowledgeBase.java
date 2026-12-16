@@ -52,7 +52,7 @@ public class KnowledgeBase {
     public static final int CHUNK_CHARS = 600;
     public static final int OVERLAP_CHARS = 80;
     public static final int MAX_RESULTS = 3;
-    public static final double MIN_SCORE = 0.55;
+    public static final double MIN_SCORE = 0.70;
     private final EmbeddingModel embeddingModel;
     private final InMemoryEmbeddingStore<TextSegment> store;
 
@@ -102,8 +102,8 @@ public class KnowledgeBase {
         return EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(store)
                 .embeddingModel(embeddingModel)
-                .maxResults(3)        // TODO [B2] tune and justify maxResults / minScore
-                .minScore(0.5)
+                .maxResults(MAX_RESULTS)
+                .minScore(MIN_SCORE)
                 .build();
     }
 
