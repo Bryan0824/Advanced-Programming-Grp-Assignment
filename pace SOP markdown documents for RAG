@@ -1,0 +1,6 @@
+[33m8bac48c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m Merge pull request #10 from Bryan0824/feat/rag-and-structured
+[33ma2af2c3[m B2/B3: add structured LoanRequest extraction and KnowledgeBase fingerprint test
+[33m7da601b[m B2/B3: add structured LoanRequest extraction and KnowledgeBase fingerprint test
+[33m364472a[m Merge pull request #9 from Bryan0824/rag/sop-docs
+[33me5ae284[m B2: add 4 Makerspace SOP markdown documents for RAG
+[33mea69e78[m Merge pull request #8 from Bryan0824/feat/guardrails-and-ui-core

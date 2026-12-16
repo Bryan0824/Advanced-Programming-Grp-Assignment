@@ -132,18 +132,21 @@ public class MyScenarioModule implements ScenarioModule {
         String action = req.action().trim().toUpperCase();
         String equipmentId = req.equipmentId() == null ? "" : req.equipmentId().trim();
         String loanId = req.loanId() == null ? "" : req.loanId().trim();
+        String normalizedInput = userText == null ? "" : userText.toUpperCase();
 
         if (!action.equals("BORROW") && !action.equals("RETURN")) {
             throw new RuleViolationException("INVALID_REQUEST",
                     "Action must be BORROW or RETURN.");
         }
-        if (action.equals("BORROW") && equipmentId.isEmpty()) {
+        if (action.equals("BORROW")
+                && (equipmentId.isEmpty() || !normalizedInput.contains(equipmentId.toUpperCase()))) {
             throw new RuleViolationException("INVALID_REQUEST",
-                    "Please include an equipment ID (e.g. EQ-LAS-01) to borrow.");
+                    "Please include an exact equipment ID (e.g. EQ-LAS-01) to borrow.");
         }
-        if (action.equals("RETURN") && loanId.isEmpty()) {
+        if (action.equals("RETURN")
+                && (loanId.isEmpty() || !normalizedInput.contains(loanId.toUpperCase()))) {
             throw new RuleViolationException("INVALID_REQUEST",
-                    "Please include a loan ID (e.g. LN-0001) to return.");
+                    "Please include an exact loan ID (e.g. LN-0001) to return.");
         }
 
         try {

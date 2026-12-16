@@ -31,7 +31,17 @@ public class MyOutputGuardrail implements OutputGuardrail {
 
     @Override
     public OutputGuardrailResult validate(AiMessage responseFromLLM) {
-        String text = responseFromLLM.text() == null ? "" : responseFromLLM.text();
+        String text = (responseFromLLM == null || responseFromLLM.text() == null)
+                ? ""
+                : responseFromLLM.text();
+
+        if (text.isBlank()) {
+            trace.log("guardrail.output", Map.of("rule", "M5", "result", "reprompt", "reason", "empty"));
+            return reprompt(
+                    "Empty assistant reply after tool execution.",
+                    "Reply with a brief plain-text confirmation summarizing the completed action."
+            );
+        }
 
         if (leaksMemberPrivacy(text)) {
             trace.log("guardrail.output", Map.of("rule", "M5", "result", "reprompt"));
@@ -44,6 +54,7 @@ public class MyOutputGuardrail implements OutputGuardrail {
         trace.log("guardrail.output", Map.of("rule", "M5", "result", "pass", "chars", text.length()));
         return success();
     }
+
 
     private boolean leaksMemberPrivacy(String text) {
         if (THIRD_PARTY_STATUS.matcher(text).find() || CONTACT_INFO.matcher(text).find()) {
